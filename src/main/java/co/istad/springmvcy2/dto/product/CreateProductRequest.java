@@ -1,4 +1,4 @@
-package co.istad.springmvcy2.dto;
+package co.istad.springmvcy2.dto.product;
 
 import java.math.BigDecimal;
 

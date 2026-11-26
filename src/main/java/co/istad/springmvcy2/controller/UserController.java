@@ -1,17 +1,15 @@
 package co.istad.springmvcy2.controller;
 
-import co.istad.springmvcy2.dto.CreateUserRequest;
-import co.istad.springmvcy2.dto.PatchUserRequest;
-import co.istad.springmvcy2.dto.UpdateUserRequest;
-import co.istad.springmvcy2.dto.UserResponse;
+import co.istad.springmvcy2.dto.user.CreateUserRequest;
+import co.istad.springmvcy2.dto.user.UpdateUserRequest;
+import co.istad.springmvcy2.dto.user.UserResponse;
 import co.istad.springmvcy2.model.User;
-import co.istad.springmvcy2.repository.UserRepository;
-import co.istad.springmvcy2.service.UserService;
+import co.istad.springmvcy2.service.user.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -20,47 +18,43 @@ import java.util.UUID;
 public class UserController {
 
     private final UserService userService;
-    @GetMapping
-    public List<User> getAllUser(){
-        return userService.selectAll();
+
+    @PutMapping("{id}")
+    public UserResponse updateUserById(
+            @RequestBody UpdateUserRequest updateUserRequest,
+            @PathVariable UUID id)
+    {
+        return userService.updateUserById(updateUserRequest, id);
     }
 
     @GetMapping("{id}")
-    public User getUserById(
-            @PathVariable UUID id
-    ){
-        return userService.getById(id);
+    public UserResponse getUserById(
+            @PathVariable UUID id)
+    {
+        return userService.getUserById(id);
     }
 
-    @PutMapping("{id}")
-    public User updateUser(
-            @RequestBody UpdateUserRequest updateUserRequest,
-            @PathVariable Integer id
-    ){
-        return null;
-    }
-
-    @PatchMapping("{id}")
-    public UserResponse patchById(
-            @RequestBody PatchUserRequest patchUserRequest,
-            @PathVariable Integer id
-    ){
-        return null;
+    @GetMapping
+    public Page<UserResponse> selectAll(
+            @RequestParam(defaultValue = "0") int pageNumber,
+            @RequestParam(defaultValue = "5") int pageSize
+    )
+    {
+        return userService.selectAll(pageNumber, pageSize);
     }
 
     @DeleteMapping("{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void  deleteUserById(
-            @PathVariable UUID id
-    ){
+    public void deleteById(@PathVariable UUID id){
         userService.deleteById(id);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public User createNewUser(
+    public UserResponse createNewUser(
             @RequestBody CreateUserRequest createUserRequest
     ){
         return userService.createNewUser(createUserRequest);
     }
+
 }

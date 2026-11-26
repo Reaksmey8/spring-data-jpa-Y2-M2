@@ -25,6 +25,9 @@ public class User {
     @Column(nullable = false, length = 32, unique = true)
     private String username;
 
+    @Column(nullable = false, length = 32, unique = true)
+    private String email;
+
     @Column(nullable = false)
     private String password;
 

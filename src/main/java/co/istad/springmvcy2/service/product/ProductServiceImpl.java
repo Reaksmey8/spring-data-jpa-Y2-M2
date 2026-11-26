@@ -1,12 +1,10 @@
-package co.istad.springmvcy2.service;
+package co.istad.springmvcy2.service.product;
 
-import co.istad.springmvcy2.dto.CreateProductRequest;
-import co.istad.springmvcy2.dto.CreateUserRequest;
+import co.istad.springmvcy2.dto.product.CreateProductRequest;
 import co.istad.springmvcy2.model.Product;
-import co.istad.springmvcy2.repository.ProductRepository;
+import co.istad.springmvcy2.repository.product.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
 
 @Service
 @RequiredArgsConstructor
