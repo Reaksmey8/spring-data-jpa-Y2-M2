@@ -1,6 +1,7 @@
 package co.istad.springmvcy2.service.user;
 
 import co.istad.springmvcy2.dto.user.CreateUserRequest;
+import co.istad.springmvcy2.dto.user.PatchUserRequest;
 import co.istad.springmvcy2.dto.user.UpdateUserRequest;
 import co.istad.springmvcy2.dto.user.UserResponse;
 import co.istad.springmvcy2.mapper.UserMapper;
@@ -14,10 +15,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-
 import java.util.UUID;
-
-import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
 
 @Service
 @RequiredArgsConstructor
@@ -25,6 +23,19 @@ public class UserServiceImpl implements UserService{
 
     private final UsersRepository usersRepository;
     private final UserMapper userMapper;
+
+    @Override
+    public UserResponse patchById(PatchUserRequest patchUserRequest, UUID id) {
+
+        User user = usersRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"User id Not found"));
+
+        userMapper.fromPatchUserRequest(patchUserRequest, user);
+
+        User patchedUser = usersRepository.save(user);
+
+        return userMapper.toUserResponse(patchedUser);
+    }
 
     @Override
     public UserResponse updateUserById(UpdateUserRequest updateUserRequest, UUID id) {

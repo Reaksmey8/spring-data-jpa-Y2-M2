@@ -1,9 +1,9 @@
-package co.istad.springmvcy2.controller;
+package co.istad.springmvcy2.controller.user;
 
 import co.istad.springmvcy2.dto.user.CreateUserRequest;
+import co.istad.springmvcy2.dto.user.PatchUserRequest;
 import co.istad.springmvcy2.dto.user.UpdateUserRequest;
 import co.istad.springmvcy2.dto.user.UserResponse;
-import co.istad.springmvcy2.model.User;
 import co.istad.springmvcy2.service.user.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -18,6 +18,14 @@ import java.util.UUID;
 public class UserController {
 
     private final UserService userService;
+
+    @PatchMapping("{id}")
+    public UserResponse patchById(
+            @RequestBody PatchUserRequest patchUserRequest,
+            @PathVariable UUID id)
+    {
+        return userService.patchById(patchUserRequest, id);
+    }
 
     @PutMapping("{id}")
     public UserResponse updateUserById(
@@ -37,7 +45,7 @@ public class UserController {
     @GetMapping
     public Page<UserResponse> selectAll(
             @RequestParam(defaultValue = "0") int pageNumber,
-            @RequestParam(defaultValue = "5") int pageSize
+            @RequestParam(defaultValue = "25") int pageSize
     )
     {
         return userService.selectAll(pageNumber, pageSize);
