@@ -4,7 +4,7 @@ import co.istad.springmvcy2.dto.user.CreateUserRequest;
 import co.istad.springmvcy2.dto.user.PatchUserRequest;
 import co.istad.springmvcy2.dto.user.UpdateUserRequest;
 import co.istad.springmvcy2.dto.user.UserResponse;
-import co.istad.springmvcy2.mapper.UserMapper;
+import co.istad.springmvcy2.mapper.user.UserMapper;
 import co.istad.springmvcy2.model.User;
 import co.istad.springmvcy2.repository.user.UsersRepository;
 import lombok.RequiredArgsConstructor;

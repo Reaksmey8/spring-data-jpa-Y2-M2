@@ -1,4 +1,4 @@
-package co.istad.springmvcy2.mapper;
+package co.istad.springmvcy2.mapper.user;
 
 import co.istad.springmvcy2.dto.user.CreateUserRequest;
 import co.istad.springmvcy2.dto.user.PatchUserRequest;
