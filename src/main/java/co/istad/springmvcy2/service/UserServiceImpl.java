@@ -55,7 +55,10 @@ public class UserServiceImpl implements UserService{
     public UserResponse createNew(CreateUserRequest createUserRequest) {
 
         // Validate username
-
+        userRepository.findByUsername(createUserRequest.username())
+                .ifPresent(user -> {
+                    throw new ResponseStatusException(HttpStatus.CONFLICT, "Username already exists");
+                });
 
         // Validate password
 
