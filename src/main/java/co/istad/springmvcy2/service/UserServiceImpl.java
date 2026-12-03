@@ -1,6 +1,7 @@
 package co.istad.springmvcy2.service;
 
 import co.istad.springmvcy2.dto.CreateUserRequest;
+import co.istad.springmvcy2.dto.UpdateUserRequest;
 import co.istad.springmvcy2.dto.UserResponse;
 import co.istad.springmvcy2.mapper.UserMapper;
 import co.istad.springmvcy2.model.User;
@@ -17,12 +18,38 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 import java.util.UUID;
 
+import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
+
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService{
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+
+    @Override
+    public void deleteById(UUID id) {
+
+        User deleteUser = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+
+        userRepository.delete(deleteUser);
+    }
+
+    @Override
+    public UserResponse updateById(UUID id, UpdateUserRequest updateUserRequest) {
+        // Validate user id
+        User updateUser = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+
+        // transfer or map dto to entity
+        updateUser.setName(updateUserRequest.name());
+        updateUser.setIsActive(updateUserRequest.isActive());
+
+        User updatedUser = userRepository.save(updateUser);
+
+        return userMapper.mapUserToUserResponse(updatedUser);
+    }
 
     @Override
     public UserResponse createNew(CreateUserRequest createUserRequest) {

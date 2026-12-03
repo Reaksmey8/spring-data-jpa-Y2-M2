@@ -7,6 +7,7 @@ import co.istad.springmvcy2.dto.UserResponse;
 import co.istad.springmvcy2.model.User;
 import co.istad.springmvcy2.repository.UserRepository;
 import co.istad.springmvcy2.service.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
@@ -22,9 +23,22 @@ public class UserController {
 
     private final UserService userService;
 
+    @DeleteMapping("{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteById(@PathVariable UUID id){
+        userService.deleteById(id);
+    }
+
+    @PutMapping("{id}")
+    public UserResponse updateById(
+            @PathVariable UUID id,
+            @RequestBody UpdateUserRequest updateUserRequest){
+        return userService.updateById(id, updateUserRequest);
+    }
+
     @PostMapping
     public UserResponse createNewUser (
-            @RequestBody CreateUserRequest createUserRequest){
+            @RequestBody @Valid CreateUserRequest createUserRequest){
         return userService.createNew(createUserRequest);
     }
 
