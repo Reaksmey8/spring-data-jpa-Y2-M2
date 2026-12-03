@@ -22,6 +22,12 @@ public class UserController {
 
     private final UserService userService;
 
+    @PostMapping
+    public UserResponse createNewUser (
+            @RequestBody CreateUserRequest createUserRequest){
+        return userService.createNew(createUserRequest);
+    }
+
     @GetMapping
     public List<UserResponse> getAllUser(){
         return userService.selectAll();

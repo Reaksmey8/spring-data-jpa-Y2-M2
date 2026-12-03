@@ -15,3 +15,11 @@ spring:
     password: YourNewPassword123
   application:
     name: api_mvc
+scalar:
+  enabled: true
+  path: /scalar
+  url: /v3/api-docs
+
+springdoc:
+  api-docs:
+    enabled: true

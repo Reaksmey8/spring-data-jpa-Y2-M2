@@ -11,6 +11,8 @@ import java.util.UUID;
 
 public interface UserService {
 
+    UserResponse createNew(CreateUserRequest createUserRequest);
+
     List<UserResponse> selectAll();
 
     UserResponse getById(UUID id);

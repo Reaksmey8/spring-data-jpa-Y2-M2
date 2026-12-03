@@ -25,6 +25,26 @@ public class UserServiceImpl implements UserService{
     private final UserMapper userMapper;
 
     @Override
+    public UserResponse createNew(CreateUserRequest createUserRequest) {
+
+        // Validate username
+
+
+        // Validate password
+
+        // transfer or map dto to entity
+        User user = userMapper.mapUserCreateRequestToUser(createUserRequest);
+        user.setIsActive(true);
+
+        // save in db
+       User savedUser = userRepository.save(user);
+
+        // response as DTO
+
+        return userMapper.mapUserToUserResponse(savedUser);
+    }
+
+    @Override
     public Page<UserResponse> getAllWithPaging(int pageNumber, int pageSize) {
 
         Pageable pageable = PageRequest.of(pageNumber, pageSize);
