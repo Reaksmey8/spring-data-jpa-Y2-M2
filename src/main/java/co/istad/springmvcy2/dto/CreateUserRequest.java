@@ -16,8 +16,11 @@ public record CreateUserRequest(
         @Size(min = 2, max = 150)
         String username,
 
-        @NotNull(message = "password is required")
-        String password
+        @NotBlank(message = "password is required")
+        String password,
+
+        @NotBlank(message = "confirm password is required")
+        String confirmPassword
 
 ) {
 }

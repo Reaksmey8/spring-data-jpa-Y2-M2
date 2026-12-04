@@ -1,6 +1,7 @@
 package co.istad.springmvcy2.service;
 
 import co.istad.springmvcy2.dto.CreateUserRequest;
+import co.istad.springmvcy2.dto.PatchUserById;
 import co.istad.springmvcy2.dto.UpdateUserRequest;
 import co.istad.springmvcy2.dto.UserResponse;
 import co.istad.springmvcy2.mapper.UserMapper;
@@ -12,6 +13,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -26,6 +28,27 @@ public class UserServiceImpl implements UserService{
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+
+    @Override
+    public UserResponse patchUserById(UUID id, PatchUserById patchUserById) {
+
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id not found"));
+
+        if (patchUserById.name() != null) {
+            user.setName(patchUserById.name().trim());
+        }
+        if (patchUserById.isActive() != null) {
+            user.setIsActive(patchUserById.isActive());
+        }
+
+        userMapper.patchUserFromPatchRequest(patchUserById, user);
+
+        // save
+        User patchUser = userRepository.save(user);
+
+        return userMapper.mapUserToUserResponse(patchUser);
+    }
 
     @Override
     public void deleteById(UUID id) {
@@ -55,12 +78,23 @@ public class UserServiceImpl implements UserService{
     public UserResponse createNew(CreateUserRequest createUserRequest) {
 
         // Validate username
-        userRepository.findByUsername(createUserRequest.username())
+//        userRepository.findByUsername(createUserRequest.username())
+//                .ifPresent(user -> {
+//                    throw new ResponseStatusException(HttpStatus.CONFLICT, "Username already exists");
+//                });
+        // more better logic
+        String username = createUserRequest.username().trim();
+        userRepository.findByUsernameIgnoreCase(createUserRequest.username())
                 .ifPresent(user -> {
                     throw new ResponseStatusException(HttpStatus.CONFLICT, "Username already exists");
                 });
 
         // Validate password
+        if (!createUserRequest.password().equals(createUserRequest.confirmPassword())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Password and confirm password do not match");
+        }
+
 
         // transfer or map dto to entity
         User user = userMapper.mapUserCreateRequestToUser(createUserRequest);
