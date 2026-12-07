@@ -20,6 +20,7 @@ public class User {
     private UUID id;
 
     @Column(nullable = false, length = 50)
+
     private String name;
 
     @Column(nullable = false, length = 32, unique = true)
