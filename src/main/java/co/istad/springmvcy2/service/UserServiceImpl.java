@@ -77,7 +77,7 @@ public class UserServiceImpl implements UserService{
     @Override
     public UserResponse createNew(CreateUserRequest createUserRequest) {
 
-        if (userRepository.findByUsernameIgnoreCase(createUserRequest.username())){
+        if (userRepository.existsByUsername(createUserRequest.username())){
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Username already exist");
         }
 

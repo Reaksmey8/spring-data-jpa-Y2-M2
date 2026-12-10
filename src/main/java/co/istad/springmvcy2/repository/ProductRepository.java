@@ -10,15 +10,14 @@ public interface ProductRepository extends JpaRepository<Product, String> {
 
 
     @Query("""
-
-SELECT p FROM Product p
-where p.isAvailable = ?1
-AND
-p.quantity >= :qty
-""")
+        SELECT p FROM Product p
+        WHERE p.isAvailable = ?1
+        AND p.quantity >= ?2
+    """)
     List<Product> findAvailableProducts(Boolean isAvailable, Integer qty);
 
     @Query("SELECT p FROM Product p WHERE p.category.id = ?1")
+
     List<Product> filterCategory(Integer categoryId);
 
 }

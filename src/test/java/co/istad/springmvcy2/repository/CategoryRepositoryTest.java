@@ -22,10 +22,10 @@ public class CategoryRepositoryTest {
     }
 
     @Test
-    void testFilterCategories(){
+    void testFilterCategoriesByName(){
         String name = "nic";
         Sort sort = Sort.by(Sort.Direction.ASC, "name");
-        List<Category> categories = categoryRepository.filterCategories(name, sort);
+        List<Category> categories = categoryRepository.filterCategoriesByName(name, sort);
         categories.forEach(category -> {
             System.out.println("Category found: " + category.getId() + " - " + category.getName());
         });

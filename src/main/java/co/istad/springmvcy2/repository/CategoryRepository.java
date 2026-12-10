@@ -19,7 +19,7 @@ public interface CategoryRepository extends JpaRepository<Category, Integer> {
 
 
     @Query("SELECT c FROM Category c WHERE lower(c.name) LIKE lower(CONCAT('%', ?1, '%'))")
-    List<Category> filterCategories(String name, Sort sort);
+    List<Category> filterCategoriesByName(String name, Sort sort);
 
     List<Category> id(Integer id);
 }
