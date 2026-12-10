@@ -77,17 +77,21 @@ public class UserServiceImpl implements UserService{
     @Override
     public UserResponse createNew(CreateUserRequest createUserRequest) {
 
+        if (userRepository.findByUsernameIgnoreCase(createUserRequest.username())){
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Username already exist");
+        }
+
         // Validate username
 //        userRepository.findByUsername(createUserRequest.username())
 //                .ifPresent(user -> {
 //                    throw new ResponseStatusException(HttpStatus.CONFLICT, "Username already exists");
 //                });
         // more better logic
-        String username = createUserRequest.username().trim();
-        userRepository.findByUsernameIgnoreCase(createUserRequest.username())
-                .ifPresent(user -> {
-                    throw new ResponseStatusException(HttpStatus.CONFLICT, "Username already exists");
-                });
+//        String username = createUserRequest.username().trim();
+//        userRepository.findByUsernameIgnoreCase(createUserRequest.username())
+//                .ifPresent(user -> {
+//                    throw new ResponseStatusException(HttpStatus.CONFLICT, "Username already exists");
+//                });
 
         // Validate password
         if (!createUserRequest.password().equals(createUserRequest.confirmPassword())) {
