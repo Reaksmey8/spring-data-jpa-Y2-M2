@@ -4,6 +4,13 @@ spring:
   scalar:
     path: /docs
     pageTitle: My Product API
+
+# config sizeFile
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+
   jpa:
     hibernate:
       ddl-auto: update
@@ -18,3 +25,8 @@ spring:
     password: YourNewPassword123
   application:
     name: api_mvc
+#    file upload
+media:
+  location: C:/Users/Reaksmey/Documents/ISTAD Y2/Backend-dev/spring-mvc-Y2/uploads
+  client-url: /media
+  base-url: http://localhost:7890
