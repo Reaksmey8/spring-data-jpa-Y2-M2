@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -30,7 +31,7 @@ public class User {
     private String email;
 
     @Column(nullable = false)
-    private String password;
+    private String encryptedPassword;
 
     @Column(nullable = false)
     private Boolean isActive;
@@ -38,5 +39,13 @@ public class User {
     @OneToOne(mappedBy = "user")
     private Customer customer;
 
+    // add file Role
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "users_roles",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "role_id")
+    )
+    private List<Role> roles;
 
 }

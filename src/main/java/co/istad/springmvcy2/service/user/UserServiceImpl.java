@@ -5,7 +5,9 @@ import co.istad.springmvcy2.dto.user.PatchUserRequest;
 import co.istad.springmvcy2.dto.user.UpdateUserRequest;
 import co.istad.springmvcy2.dto.user.UserResponse;
 import co.istad.springmvcy2.mapper.user.UserMapper;
+import co.istad.springmvcy2.model.Role;
 import co.istad.springmvcy2.model.User;
+import co.istad.springmvcy2.repository.role.RoleRepository;
 import co.istad.springmvcy2.repository.user.UsersRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -13,8 +15,11 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -22,7 +27,9 @@ import java.util.UUID;
 public class UserServiceImpl implements UserService{
 
     private final UsersRepository usersRepository;
+    private final RoleRepository roleRepository;
     private final UserMapper userMapper;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public UserResponse patchById(PatchUserRequest patchUserRequest, UUID id) {
@@ -98,12 +105,21 @@ public class UserServiceImpl implements UserService{
                     "Email already exist"
             );
         }
-        // 2. Map DTO -> ENTITY
+        // 2. ទាញ Role លំនាំដើម ("USER") ពី Table roles ក្នុង Database
+        Role defaultRole = roleRepository.findByName("USER")
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Role USER not found"
+                ));
+
+        // 3. Map DTO -> ENTITY រួច Hash Password និងកំណត់ Roles + isActive
         User user = userMapper.fromCreateUserRequest(createUserRequest);
-        // 3. Set default value
+        user.setEncryptedPassword(passwordEncoder.encode(createUserRequest.password()));
+        user.setRoles(List.of(defaultRole));
         user.setIsActive(Boolean.TRUE);
+
         // 4. Save in repository
-       User savedUser = usersRepository.save(user);
+        User savedUser = usersRepository.save(user);
         // 5. return map Entity -> Response DTO
         return userMapper.toUserResponse(savedUser);
     }

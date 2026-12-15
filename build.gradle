@@ -20,6 +20,9 @@ repositories {
 
 dependencies {
 
+    // Spring security
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
     // MapStruct
     implementation 'org.mapstruct:mapstruct:1.6.3'
     annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
