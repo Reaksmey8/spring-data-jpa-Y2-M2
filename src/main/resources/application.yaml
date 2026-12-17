@@ -1,5 +1,9 @@
 server:
   port: 7890
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
 spring:
   jpa:
     hibernate:
@@ -23,3 +27,9 @@ scalar:
 springdoc:
   api-docs:
     enabled: true
+
+
+media:
+  location: C:/Users/Reaksmey/Documents/ISTAD Y2/Backend-dev/spring-mvc-Y2/upload/
+  client-url: /media
+  base-url: http://localhost:7890
