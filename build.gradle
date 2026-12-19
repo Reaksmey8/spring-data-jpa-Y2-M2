@@ -6,7 +6,7 @@ plugins {
 
 group = 'co.istad'
 version = '0.0.1-SNAPSHOT'
-description = 'spring-mvc-Y2'
+description = 'spring-stock-ms'
 
 java {
     toolchain {
@@ -19,6 +19,9 @@ repositories {
 }
 
 dependencies {
+
+    // validation
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
 
     // scalar
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-scalar:3.2.1'

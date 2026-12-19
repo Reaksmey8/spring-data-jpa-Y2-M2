@@ -1,20 +1,20 @@
 server:
-  port: 7890
+  port: 4321
 spring:
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: create-drop
     show-sql: true
     properties:
       hibernate:
         format_sql: true
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://localhost:5432/m2-db-y2
+    url: jdbc:postgresql://localhost:5432/m2_stockms_db
     username: postgres
     password: YourNewPassword123
   application:
-    name: api_mvc
+    name: stock-ms
 scalar:
   enabled: true
   path: /scalar
